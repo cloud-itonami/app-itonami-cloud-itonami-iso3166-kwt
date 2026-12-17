@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace executeGovernorCheck {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkId: {
-      displayName: 'CheckId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    checkName: {
-      displayName: 'CheckName';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,23 +29,17 @@ export namespace executeGovernorCheck {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    evidenceChecklistComplete: {
-      displayName: 'EvidenceChecklistComplete';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    executedAt: {
-      displayName: 'ExecutedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,28 +53,34 @@ export namespace executeGovernorCheck {
       nullable: false;
       type: 'string';
     };
-    isHardViolation: {
-      displayName: 'IsHardViolation';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    priority: {
-      displayName: 'Priority';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    resultStatus: {
-      displayName: 'ResultStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    tenderId: {
-      displayName: 'TenderId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +98,32 @@ export namespace executeGovernorCheck {
   };
 
   /**
-   * Run a single governor check against a tender submission and record the result.
+   * Record a verified crosswalk edge from ISO3166-KWT.
    */
   export interface Params {
-    readonly checkId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkName: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly evidenceChecklistComplete?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHardViolation: ActionParam.PrimitiveType<'boolean'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly priority: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resultStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tenderId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace executeGovernorCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run a single governor check against a tender submission and record the result.
+     * Record a verified crosswalk edge from ISO3166-KWT.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: executeGovernorCheck.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<executeGovernorCheck.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Run a single governor check against a tender submission and record the result.
+ * Record a verified crosswalk edge from ISO3166-KWT.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checkId
- * @param {ActionParam.PrimitiveType<"string">} checkName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [evidenceChecklistComplete]
- * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isHardViolation
- * @param {ActionParam.PrimitiveType<"integer">} priority
- * @param {ActionParam.PrimitiveType<"string">} [resultStatus]
- * @param {ActionParam.PrimitiveType<"string">} [tenderId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface executeGovernorCheck extends ActionDefinition<executeGovernorCheck.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'executeGovernorCheck';
-    description: 'Run a single governor check against a tender submission and record the result.';
-    displayName: 'Execute Governor Check';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-KWT.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      ComplianceGovernorCheck: {
+      Iso3166KwtCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: executeGovernorCheck.ParamsDefinition;
-    rid: 'ri.action.execute-governor-check';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'execute-governor-check';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: executeGovernorCheck.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'executeGovernorCheck';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'execute-governor-check';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const executeGovernorCheck: executeGovernorCheck = {
-  apiName: 'executeGovernorCheck',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'execute-governor-check',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

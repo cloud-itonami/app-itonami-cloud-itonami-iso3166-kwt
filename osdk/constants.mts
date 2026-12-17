@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-kwt" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.kwmarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166kwt" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Kwt" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Kuwait Market-Entry & Procurement Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for Kuwait public-sector market-entry compliance, covering commercial registration, procurement tendering, statutory obligations, and the governor-driven approval pipeline." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/kw-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-KWT Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-KWT: cloud-itonami-iso3166-kwt" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166KwtToRepositoryAnchor",
+    "fromObject": "Iso3166KwtSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166KwtToCanonicalParent",
+    "fromObject": "Iso3166KwtSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-kwt-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CommercialRegistrationEntity": "entityId",
-  "ProcurementTender": "tenderId",
-  "StatutoryObligation": "obligationId",
-  "ComplianceGovernorCheck": "checkId",
-  "ApprovalDecision": "decisionId",
-  "AuditLedgerEntry": "ledgerEntryId"
+  "Iso3166KwtSchemeEntry": "schemeEntryId",
+  "Iso3166KwtConceptNode": "conceptNodeId",
+  "Iso3166KwtCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166KwtReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-commercial-entity": {
-    "objectType": "CommercialRegistrationEntity",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166KwtSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "publish-tender": {
-    "objectType": "ProcurementTender",
-    "primaryKey": "tenderId"
+  "register-concept-node": {
+    "objectType": "Iso3166KwtConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "execute-governor-check": {
-    "objectType": "ComplianceGovernorCheck",
-    "primaryKey": "checkId"
-  },
-  "record-approval-decision": {
-    "objectType": "ApprovalDecision",
-    "primaryKey": "decisionId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166KwtCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
