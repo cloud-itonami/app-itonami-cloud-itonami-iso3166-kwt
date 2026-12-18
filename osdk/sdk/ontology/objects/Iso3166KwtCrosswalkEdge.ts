@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementTender } from './ProcurementTender.js';
-import type { StatutoryObligation } from './StatutoryObligation.js';
+import type { Iso3166KwtConceptNode } from './Iso3166KwtConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernorCheck {
+export namespace Iso3166KwtCrosswalkEdge {
   export type PropertyKeys =
-    | 'checkId'
-    | 'checkName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'evidenceChecklistComplete'
-    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHardViolation'
-    | 'priority'
-    | 'resultStatus'
-    | 'tenderId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tender: $SingleLinkAccessor<ProcurementTender>;
-    readonly violatedObligations: StatutoryObligation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166KwtConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checkName: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,21 +58,15 @@ export namespace ComplianceGovernorCheck {
     /**
      *   property status: active
      *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceChecklistComplete'
-     */
-    readonly evidenceChecklistComplete: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutedAt'
-     */
-    readonly executedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,27 +82,33 @@ export namespace ComplianceGovernorCheck {
     /**
      *   property status: active
      *
-     *   display name: 'IsHardViolation'
+     *   display name: 'MappingRelation'
      */
-    readonly isHardViolation: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResultStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resultStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenderId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tenderId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace ComplianceGovernorCheck {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernorCheck, ComplianceGovernorCheck.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166KwtCrosswalkEdge, Iso3166KwtCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorCheck.Props = keyof ComplianceGovernorCheck.Props,
-  > = $Osdk.Instance<ComplianceGovernorCheck, OPTIONS, K>;
+    K extends keyof Iso3166KwtCrosswalkEdge.Props = keyof Iso3166KwtCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166KwtCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorCheck.Props = keyof ComplianceGovernorCheck.Props,
+    K extends keyof Iso3166KwtCrosswalkEdge.Props = keyof Iso3166KwtCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
+export interface Iso3166KwtCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernorCheck';
-  primaryKeyApiName: 'checkId';
+  apiName: 'Iso3166KwtCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernorCheck.ObjectSet;
-    props: ComplianceGovernorCheck.Props;
-    linksType: ComplianceGovernorCheck.Links;
-    strictProps: ComplianceGovernorCheck.StrictProps;
-    requiredProps: 'checkId';
-    apiName: 'ComplianceGovernorCheck';
-    description: 'A single check within the Market-Entry Compliance Governor pipeline that validates an entity against statutory requirements.';
-    displayName: 'Compliance Governor Check';
+    objectSet: Iso3166KwtCrosswalkEdge.ObjectSet;
+    props: Iso3166KwtCrosswalkEdge.Props;
+    linksType: Iso3166KwtCrosswalkEdge.Links;
+    strictProps: Iso3166KwtCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166KwtCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-KWT concepts to external registries.';
+    displayName: 'ISO3166-KWT Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +160,30 @@ export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tender: $ObjectMetadata.Link<ProcurementTender, false>;
-      violatedObligations: $ObjectMetadata.Link<StatutoryObligation, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166KwtConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckName'
+       *   display name: 'ConceptNodeId'
        */
-      checkName: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +193,15 @@ export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceChecklistComplete'
-       */
-      evidenceChecklistComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutedAt'
-       */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,27 +217,33 @@ export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHardViolation'
+       *   display name: 'MappingRelation'
        */
-      isHardViolation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResultStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      resultStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenderId'
+       *   display name: 'TargetConceptCode'
        */
-      tenderId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface ComplianceGovernorCheck extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernorCheck';
+    rid: 'ri.Iso3166KwtCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'checkId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernorCheck = {
+export const Iso3166KwtCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceGovernorCheck',
+  apiName: 'Iso3166KwtCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernorCheck',
+    rid: 'ri.Iso3166KwtCrosswalkEdge',
   },
-} satisfies ComplianceGovernorCheck & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernorCheck;
+} satisfies Iso3166KwtCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166KwtCrosswalkEdge;
